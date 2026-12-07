@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voiceItem"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="9dp"
+    android:paddingBottom="9dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/chip_bg"
+    android:clickable="true"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/voiceName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="مساعد (أنثى)"
+        android:textColor="#E6EDF3"
+        android:textSize="14sp"/>
+
+    <ImageButton
+        android:id="@+id/voicePreview"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginStart="8dp"
+        android:src="@android:drawable/ic_btn_speak_now"
+        android:background="@android:color/transparent"
+        android:contentDescription="عيّنة"/>
+</LinearLayout>

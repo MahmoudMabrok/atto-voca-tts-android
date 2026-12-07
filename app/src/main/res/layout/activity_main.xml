@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#0D1117"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#E6EDF3"/>
+
+            <TextView
+                android:id="@+id/statusDot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⏳"
+                android:textSize="18sp"/>
+        </LinearLayout>
+
+        <!-- input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#161C24"
+            android:padding="10dp"
+            android:layout_marginBottom="12dp">
+
+            <EditText
+                android:id="@+id/inputText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="96dp"
+                android:gravity="top|start"
+                android:hint="اكتب نصًا بالعربية الفصحى…"
+                android:textColor="#E6EDF3"
+                android:textColorHint="#6B7684"
+                android:textSize="17sp"
+                android:lineSpacingExtra="6dp"
+                android:background="@android:color/transparent"
+                android:inputType="textMultiLine|textCapSentences"
+                tools:ignore="RtlHardcoded"/>
+
+            <TextView
+                android:id="@+id/charCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:textColor="#6B7684"
+                android:textSize="12sp"
+                android:text="0 / 3000"/>
+        </LinearLayout>
+
+        <!-- voices -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="الصوت"
+            android:textStyle="bold"
+            android:textColor="#E6EDF3"
+            android:textSize="15sp"
+            android:layout_marginBottom="6dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/voiceList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- controls -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#161C24"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="السرعة"
+                    android:textColor="#8B98A9"
+                    android:textSize="14sp"/>
+                <TextView
+                    android:id="@+id/speedVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1.00×"
+                    android:textColor="#E6EDF3"
+                    android:fontFamily="monospace"
+                    android:textSize="13sp"/>
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/speed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="150"
+                android:progress="100"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="طبقة الصوت (ست)"
+                    android:textColor="#8B98A9"
+                    android:textSize="14sp"/>
+                <TextView
+                    android:id="@+id/pitchVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#E6EDF3"
+                    android:fontFamily="monospace"
+                    android:textSize="13sp"/>
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/pitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="10"
+                android:progress="5"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="نطاق النغمة"
+                    android:textColor="#8B98A9"
+                    android:textSize="14sp"/>
+                <TextView
+                    android:id="@+id/rangeVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1.0×"
+                    android:textColor="#E6EDF3"
+                    android:fontFamily="monospace"
+                    android:textSize="13sp"/>
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/range"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="200"
+                android:progress="100"/>
+        </LinearLayout>
+
+        <!-- actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="12dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/speakBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="تحدّث  💬"
+                android:textColor="#0D1117"
+                android:backgroundTint="#E07A3F"
+                android:layout_marginEnd="10dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/compareBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="قارن الأصوات الثمانية  🎙"
+                android:textColor="#3FA9E0"
+                android:backgroundTint="#00000000"
+                android:strokeColor="#3FA9E0"
+                android:strokeWidth="1"/>
+        </LinearLayout>
+
+        <!-- status / progress -->
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#8B98A9"
+            android:textSize="13sp"
+            android:visibility="gone"
+            android:text="جارٍ التوليد…"
+            android:layout_marginBottom="8dp"/>
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- result player -->
+        <LinearLayout
+            android:id="@+id/resultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#161C24"
+            android:padding="14dp"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">
+
+                <Button
+                    android:id="@+id/togglePlay"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:text="▶"
+                    android:textSize="20sp"
+                    android:backgroundTint="#1E2530"
+                    android:textColor="#E6EDF3"
+                    android:layout_marginEnd="12dp"/>
+
+                <SeekBar
+                    android:id="@+id/seek"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/timeLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0:00"
+                    android:textColor="#8B98A9"
+                    android:textSize="12sp"
+                    android:fontFamily="monospace"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/resultMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#6B7684"
+                android:textSize="12sp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/diaLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="النص المُتَشَكَّل:"
+                android:textColor="#3FA9E0"
+                android:textSize="13sp"
+                android:layout_marginBottom="2dp"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/diaText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#E6EDF3"
+                android:textSize="15sp"
+                android:lineSpacingExtra="8dp"
+                android:visibility="gone"
+                android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saveBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="حفظ كملف WAV  ⬇"
+                android:textColor="#3FA9E0"
+                android:backgroundTint="#00000000"
+                android:strokeColor="#3FA9E0"
+                android:strokeWidth="1"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <!-- compare -->
+        <TextView
+            android:id="@+id/compareTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="مقارنة الأصوات الثمانية"
+            android:textStyle="bold"
+            android:textColor="#E6EDF3"
+            android:textSize="15sp"
+            android:visibility="gone"
+            android:layout_marginBottom="6dp"/>
+
+        <LinearLayout
+            android:id="@+id/compareRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/playAllBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="تشغيل بالتتابع ▶▶"
+                android:textColor="#3FA9E0"
+                android:backgroundTint="#00000000"
+                android:strokeColor="#3FA9E0"
+                android:strokeWidth="1"/>
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/compareList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/footnote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#5A6472"
+            android:textSize="11.5sp"
+            android:lineSpacingExtra="4dp"
+            android:text="نموذج atto-voca-arabic (٠٫١٤ مليون معامل) يعمل بالكامل على جهازك دون إنترنت — تحويل النص إلى كلام بالفصحى بثمانية أصوات."/>
+    </LinearLayout>
+</ScrollView>

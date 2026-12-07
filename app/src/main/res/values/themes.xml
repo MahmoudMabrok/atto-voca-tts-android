@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.AttoVoca" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#E07A3F</item>
+        <item name="colorPrimaryDark">#0D1117</item>
+        <item name="colorAccent">#3FA9E0</item>
+        <item name="android:windowBackground">#0D1117</item>
+        <item name="android:statusBarColor">#0D1117</item>
+    </style>
+</resources>
